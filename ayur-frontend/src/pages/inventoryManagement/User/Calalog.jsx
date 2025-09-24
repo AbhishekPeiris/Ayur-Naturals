@@ -23,7 +23,8 @@ const Calalog = () => {
       alert("Please login to add items to cart.");
       return;
     }
-    const cartKey = `cart_${user._id}`;
+    // Use user.id instead of user._id to match Cart component
+    const cartKey = `cart_${user.id}`;
     const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
     const existing = cart.find((item) => item._id === product._id);
     if (existing) {

@@ -20,7 +20,7 @@ router.patch("/:id/proof", /*auth,*/ uploadProof);
 router.patch("/:id/verify", /*adminAuth,*/ verifyPayment);
 
 // User/Admin: view payment history
-router.get("/history", /*auth,*/ paymentHistory);
+router.get("/history", paymentHistory);
 
 // Admin: financial report
 router.get("/report", /*adminAuth,*/ financialReport);

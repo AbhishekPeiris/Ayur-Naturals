@@ -3,15 +3,18 @@ import { useNavigate } from "react-router-dom";
 
 const Cart = () => {
   const [cart, setCart] = useState([]);
-  const user = JSON.parse(localStorage.getItem("user"));
+  const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) {
-      const cartKey = `cart_${user._id}`;
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    setUser(storedUser);
+    if (storedUser) {
+      // Use user._id if that's what your user object actually has
+      const cartKey = `cart_${storedUser._id || storedUser.id}`;
       setCart(JSON.parse(localStorage.getItem(cartKey)) || []);
     }
-  }, [user]);
+  }, []);
 
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
@@ -24,7 +27,13 @@ const Cart = () => {
         type: "product",
       })
     );
-    navigate("/payment");
+    navigate("/payment", {
+      state: {
+        items: cart,
+        amount: total,
+        type: "product",
+      },
+    });
   };
 
   if (!user)
