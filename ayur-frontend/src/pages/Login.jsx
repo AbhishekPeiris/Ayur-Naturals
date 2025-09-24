@@ -35,7 +35,7 @@ const Login = () => {
     if (Object.keys(newErrors).length > 0) return;
 
     try {
-      const res = await axios.post('/api/users/login', {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/login`, {
         email: formData.email,
         password: formData.password
       });
@@ -62,7 +62,7 @@ const Login = () => {
         firstName: result.user.displayName || 'Google',
         type: 'user'
       };
-      const res = await axios.post('/api/users/google-login', user);
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/google-login`, user);
       localStorage.setItem('user', JSON.stringify(res.data.user));
       setToken(res.data.token);
       navigate('/dashboard/patient');

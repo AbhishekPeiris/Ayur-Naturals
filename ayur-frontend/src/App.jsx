@@ -1,26 +1,38 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import Profile from './pages/Profile';
-import VerifyOTP from './pages/VerifyOTP';
-import ResetPassword from './pages/ResetPassword';
-import ForgotPassword from './pages/ForgotPassword';
-import AdminDashboard from './pages/AdminDashboard';
-import DeliveryDashboard from './pages/DeliveryDashboard';
-import DoctorDashboard from './pages/DoctorDashboard';
-import TherapistDashboard from './pages/TherapistDashboard';
-import PatientDashboard from './pages/PatientDashboard';
-import CustomerDashboard from './pages/CustomerDashboard';
-import ProtectedRoute from './components/ProtectedRoute';
+import React from "react";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Profile from "./pages/Profile";
+import VerifyOTP from "./pages/VerifyOTP";
+import ResetPassword from "./pages/ResetPassword";
+import ForgotPassword from "./pages/ForgotPassword";
+import AdminDashboard from "./pages/AdminDashboard";
+import DeliveryDashboard from "./pages/DeliveryDashboard";
+import DoctorDashboard from "./pages/DoctorDashboard";
+import TherapistDashboard from "./pages/TherapistDashboard";
+import PatientDashboard from "./pages/PatientDashboard";
+import CustomerDashboard from "./pages/CustomerDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Catalog from "./pages/inventoryManagement/User/Calalog";
+import InventoryDashboard from "./pages/inventoryManagement/Admin/InventoryDashboard";
+import AddInventoryItem from "./pages/inventoryManagement/Admin/AddInventoryItem";
+import EditInventoryItem from "./pages/inventoryManagement/Admin/EditInventoryItem";
+import Cart from "./pages/inventoryManagement/User/Cart";
+import Payment from "./pages/financialManagement/User/payment";
+import FinanceDashboard from "./pages/financialManagement/Admin/financeDashboard";
 
 const App = () => {
   return (
     <Router>
       <Navbar />
-      <div style={{ minHeight: '80vh' }}>
+      <div style={{ minHeight: "80vh" }}>
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
@@ -28,6 +40,25 @@ const App = () => {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/verify-otp" element={<VerifyOTP />} />
+
+          <Route path="/catalog" element={<Catalog />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route
+            path="/payment"
+            element={
+              <ProtectedRoute>
+                <Payment />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/finance"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <FinanceDashboard />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/profile"
@@ -41,7 +72,7 @@ const App = () => {
           <Route
             path="/dashboard/admin"
             element={
-              <ProtectedRoute allowedRoles={['admin']}>
+              <ProtectedRoute allowedRoles={["admin"]}>
                 <AdminDashboard />
               </ProtectedRoute>
             }
@@ -49,7 +80,7 @@ const App = () => {
           <Route
             path="/dashboard/delivery"
             element={
-              <ProtectedRoute allowedRoles={['delivery']}>
+              <ProtectedRoute allowedRoles={["delivery"]}>
                 <DeliveryDashboard />
               </ProtectedRoute>
             }
@@ -57,7 +88,7 @@ const App = () => {
           <Route
             path="/dashboard/doctor"
             element={
-              <ProtectedRoute allowedRoles={['doctor']}>
+              <ProtectedRoute allowedRoles={["doctor"]}>
                 <DoctorDashboard />
               </ProtectedRoute>
             }
@@ -65,7 +96,7 @@ const App = () => {
           <Route
             path="/dashboard/therapist"
             element={
-              <ProtectedRoute allowedRoles={['therapist']}>
+              <ProtectedRoute allowedRoles={["therapist"]}>
                 <TherapistDashboard />
               </ProtectedRoute>
             }
@@ -73,7 +104,7 @@ const App = () => {
           <Route
             path="/dashboard/patient"
             element={
-              <ProtectedRoute allowedRoles={['patient']}>
+              <ProtectedRoute allowedRoles={["patient"]}>
                 <PatientDashboard />
               </ProtectedRoute>
             }
@@ -81,8 +112,33 @@ const App = () => {
           <Route
             path="/dashboard/customer"
             element={
-              <ProtectedRoute allowedRoles={['customer']}>
+              <ProtectedRoute allowedRoles={["customer"]}>
                 <CustomerDashboard />
+              </ProtectedRoute>
+            }
+          />
+          {/* Inventory Management Admin Routes */}
+          <Route
+            path="/admin/inventory"
+            element={
+              <ProtectedRoute>
+                <InventoryDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/inventory/add"
+            element={
+              <ProtectedRoute>
+                <AddInventoryItem />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/inventory/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditInventoryItem />
               </ProtectedRoute>
             }
           />
